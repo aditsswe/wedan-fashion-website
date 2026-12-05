@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koleksi Wanita — WÉDAN Fashion</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- Promo Top Bar -->
+    <div class="promo-bar">
+        Nikmati Diskon 10% Pengguna Baru dengan Kode: <span>WEDAN10</span> • Gratis Ongkir Seluruh Indonesia Min. Belanja Rp 350.000
+    </div>
+
+    <!-- Sticky Navbar -->
+    <header class="navbar">
+        <div class="container nav-wrapper">
+            <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+            <a href="index.html" class="brand-logo">WÉDAN<span class="dot"></span></a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="women.html" class="nav-link active">Women</a>
+                <a href="men.html" class="nav-link">Men</a>
+                <a href="women.html?filter=new" class="nav-link">New Arrivals</a>
+                <a href="collections.html" class="nav-link">Collections</a>
+                <a href="women.html?filter=sale" class="nav-link sale-link">Sale</a>
+            </nav>
+            <div class="nav-search">
+                <input type="text" id="navSearchInput" placeholder="Cari koleksi wanita...">
+                <button><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+                <div class="search-suggestions" id="searchSuggestionsBox"></div>
+            </div>
+            <div class="nav-actions">
+                <button class="icon-btn" id="themeToggleBtn"></button>
+                <a href="wishlist.html" class="icon-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <span class="badge-count" id="navWishlistCount" style="display:none;">0</span>
+                </a>
+                <a href="cart.html" class="icon-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <span class="badge-count" id="navCartCount" style="display:none;">0</span>
+                </a>
+                <a href="account.html" class="icon-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Catalog Container -->
+    <main class="section">
+        <div class="container">
+            <div style="margin-bottom: 32px;">
+                <span class="section-subtitle">Koleksi Wanita</span>
+                <h1 class="section-title">Women's Wear & Essentials</h1>
+                <p class="text-muted" style="margin-top: 6px;">Temukan rangkaian busana wanita modern dengan potongan minimalis dan material organik terpilih.</p>
+            </div>
+
+            <div class="catalog-layout">
+                <!-- Sidebar Filter -->
+                <aside class="filter-sidebar">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+                        <h3 class="filter-title" style="margin-bottom:0;">Filter Produk</h3>
+                        <button id="resetFilterBtn" style="font-size:0.75rem; color:var(--color-primary); font-weight:700;">Reset</button>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4 class="filter-title">Kategori</h4>
+                        <div class="filter-options" id="categoryFilterGroup">
+                            <label class="filter-checkbox"><input type="checkbox" name="category" value="Tops"> Tops & Shirts</label>
+                            <label class="filter-checkbox"><input type="checkbox" name="category" value="Dresses"> Dresses & Skirts</label>
+                            <label class="filter-checkbox"><input type="checkbox" name="category" value="Trousers"> Trousers & Jeans</label>
+                            <label class="filter-checkbox"><input type="checkbox" name="category" value="Outerwear"> Outerwear & Cardigans</label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4 class="filter-title">Ukuran</h4>
+                        <div class="size-pills" id="sizeFilterGroup">
+                            <button type="button" class="size-pill" data-size="XS">XS</button>
+                            <button type="button" class="size-pill" data-size="S">S</button>
+                            <button type="button" class="size-pill" data-size="M">M</button>
+                            <button type="button" class="size-pill" data-size="L">L</button>
+                            <button type="button" class="size-pill" data-size="XL">XL</button>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4 class="filter-title">Status Khusus</h4>
+                        <div class="filter-options">
+                            <label class="filter-checkbox"><input type="checkbox" id="filterNewArrival" value="new"> New Arrivals</label>
+                            <label class="filter-checkbox"><input type="checkbox" id="filterBestSeller" value="best"> Best Sellers</label>
+                            <label class="filter-checkbox"><input type="checkbox" id="filterSale" value="sale"> Diskon / Sale</label>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Product Listing Area -->
+                <div>
+                    <div class="catalog-toolbar">
+                        <p id="productCountLabel" style="font-size:0.875rem; font-weight:600;" class="text-muted">Menampilkan produk...</p>
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <span style="font-size:0.875rem; font-weight:600;">Urutkan:</span>
+                            <select id="sortSelect" class="sort-select">
+                                <option value="recommended">Rekomendasi Utama</option>
+                                <option value="newest">Terbaru</option>
+                                <option value="price-low">Harga: Rendah ke Tinggi</option>
+                                <option value="price-high">Harga: Tinggi ke Rendah</option>
+                                <option value="rating">Rating Tertinggi</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="product-grid" id="catalogProductGrid"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div>
+                <a href="index.html" class="brand-logo" style="font-size:1.5rem;">WÉDAN<span class="dot"></span></a>
+                <p class="footer-desc">Platform fashion premium minimalis untuk gaya hidup modern.</p>
+            </div>
+            <div>
+                <h4 class="footer-heading">Koleksi Utama</h4>
+                <div class="footer-links">
+                    <a href="women.html">Women Tops</a>
+                    <a href="women.html">Dresses</a>
+                    <a href="men.html">Men Shirts</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="footer-heading">Bantuan</h4>
+                <div class="footer-links">
+                    <a href="account.html">Lacak Pesanan</a>
+                    <a href="#">Panduan Ukuran</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="footer-heading">Kontak</h4>
+                <p class="footer-desc">Email: halo@wedanfashion.com<br>WhatsApp: +62 812-3456-7890</p>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 WÉDAN Fashion. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTopBtn">&#9650;</button>
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('catalogProductGrid');
+            const countLabel = document.getElementById('productCountLabel');
+            const sortSelect = document.getElementById('sortSelect');
+            const categoryCheckboxes = document.querySelectorAll('input[name="category"]');
+            const sizePills = document.querySelectorAll('.size-pill');
+            const filterNew = document.getElementById('filterNewArrival');
+            const filterBest = document.getElementById('filterBestSeller');
+            const filterSale = document.getElementById('filterSale');
+            const resetBtn = document.getElementById('resetFilterBtn');
+
+            // Cek URL params
+            const urlParams = new URLSearchParams(window.location.search);
+            const urlCat = urlParams.get('cat');
+            const urlFilter = urlParams.get('filter');
+
+            if (urlCat) {
+                categoryCheckboxes.forEach(cb => {
+                    if (cb.value === urlCat) cb.checked = true;
+                });
+            }
+            if (urlFilter === 'new') filterNew.checked = true;
+            if (urlFilter === 'best') filterBest.checked = true;
+            if (urlFilter === 'sale') filterSale.checked = true;
+
+            let selectedSizes = [];
+
+            sizePills.forEach(pill => {
+                pill.addEventListener('click', () => {
+                    pill.classList.toggle('active');
+                    const size = pill.dataset.size;
+                    if (selectedSizes.includes(size)) {
+                        selectedSizes = selectedSizes.filter(s => s !== size);
+                    } else {
+                        selectedSizes.push(size);
+                    }
+                    renderCatalog();
+                });
+            });
+
+            function renderCatalog() {
+                let products = WEDAN_PRODUCTS.filter(p => p.gender === 'women');
+
+                // Filter Category
+                const checkedCats = Array.from(categoryCheckboxes).filter(cb => cb.checked).map(cb => cb.value);
+                if (checkedCats.length > 0) {
+                    products = products.filter(p => checkedCats.includes(p.category));
+                }
+
+                // Filter Size
+                if (selectedSizes.length > 0) {
+                    products = products.filter(p => p.sizes.some(s => selectedSizes.includes(s)));
+                }
+
+                // Filter Checkboxes
+                if (filterNew.checked) products = products.filter(p => p.isNewArrival);
+                if (filterBest.checked) products = products.filter(p => p.isBestSeller);
+                if (filterSale.checked) products = products.filter(p => p.discountPrice);
+
+                // Sorting
+                const sortVal = sortSelect.value;
+                if (sortVal === 'newest') products.sort((a, b) => b.isNewArrival - a.isNewArrival);
+                else if (sortVal === 'price-low') products.sort((a, b) => (a.discountPrice || a.price) - (b.discountPrice || b.price));
+                else if (sortVal === 'price-high') products.sort((a, b) => (b.discountPrice || b.price) - (a.discountPrice || a.price));
+                else if (sortVal === 'rating') products.sort((a, b) => b.rating - a.rating);
+
+                countLabel.textContent = `Menampilkan ${products.length} produk`;
+
+                if (products.length === 0) {
+                    grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;"><h3>Tidak ada produk</h3><p>Coba ubah kriteria filter atau ukuran yang Anda pilih.</p></div>`;
+                } else {
+                    grid.innerHTML = products.map(p => createProductCardHTML(p)).join('');
+                }
+            }
+
+            categoryCheckboxes.forEach(cb => cb.addEventListener('change', renderCatalog));
+            filterNew.addEventListener('change', renderCatalog);
+            filterBest.addEventListener('change', renderCatalog);
+            filterSale.addEventListener('change', renderCatalog);
+            sortSelect.addEventListener('change', renderCatalog);
+
+            resetBtn.addEventListener('click', () => {
+                categoryCheckboxes.forEach(cb => cb.checked = false);
+                filterNew.checked = false;
+                filterBest.checked = false;
+                filterSale.checked = false;
+                selectedSizes = [];
+                sizePills.forEach(p => p.classList.remove('active'));
+                renderCatalog();
+            });
+
+            renderCatalog();
+        });
+    </script>
+</body>
+</html>

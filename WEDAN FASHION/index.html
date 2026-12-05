@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WÉDAN — Minimalist & Premium Fashion E-Commerce 2026</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- Promo Top Bar -->
+    <div class="promo-bar">
+        Nikmati Diskon 10% Pengguna Baru dengan Kode: <span>WEDAN10</span> • Gratis Ongkir Seluruh Indonesia Min. Belanja Rp 350.000
+    </div>
+
+    <!-- Sticky Navbar -->
+    <header class="navbar">
+        <div class="container nav-wrapper">
+            <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka Menu">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+
+            <a href="index.html" class="brand-logo">WÉDAN<span class="dot"></span></a>
+
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="women.html" class="nav-link">Women</a>
+                <a href="men.html" class="nav-link">Men</a>
+                <a href="women.html?filter=new" class="nav-link">New Arrivals</a>
+                <a href="collections.html" class="nav-link">Collections</a>
+                <a href="women.html?filter=sale" class="nav-link sale-link">Sale</a>
+            </nav>
+
+            <div class="nav-search">
+                <input type="text" id="navSearchInput" placeholder="Cari kemeja, celana, dress...">
+                <button aria-label="Cari">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </button>
+                <div class="search-suggestions" id="searchSuggestionsBox"></div>
+            </div>
+
+            <div class="nav-actions">
+                <button class="icon-btn" id="themeToggleBtn" aria-label="Ganti Tema"></button>
+                <a href="wishlist.html" class="icon-btn" aria-label="Wishlist">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <span class="badge-count" id="navWishlistCount" style="display:none;">0</span>
+                </a>
+                <a href="cart.html" class="icon-btn" aria-label="Keranjang Belanja">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <span class="badge-count" id="navCartCount" style="display:none;">0</span>
+                </a>
+                <a href="account.html" class="icon-btn" aria-label="Akun Saya">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <div class="mobile-drawer" id="mobileDrawer">
+        <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:28px;">
+                <span class="brand-logo" style="font-size:1.35rem;">WÉDAN<span class="dot"></span></span>
+                <button class="icon-btn" id="closeDrawerBtn">&times;</button>
+            </div>
+            <ul style="display:flex; flex-direction:column; gap:16px; font-weight:600; font-size:1.05rem;">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="women.html">Women Collection</a></li>
+                <li><a href="men.html">Men Collection</a></li>
+                <li><a href="collections.html">Featured Collections</a></li>
+                <li><a href="wishlist.html">Wishlist Saya</a></li>
+                <li><a href="cart.html">Shopping Bag</a></li>
+                <li><a href="account.html">Akun & Pesanan</a></li>
+            </ul>
+        </div>
+        <p class="text-muted" style="font-size:0.8125rem;">&copy; 2026 WÉDAN Fashion. All Rights Reserved.</p>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container hero-grid">
+            <div>
+                <span class="hero-tag">Koleksi Spring / Summer 2026</span>
+                <h1 class="hero-title">Everyday Wear, Elevated.</h1>
+                <p class="hero-desc">Busana minimalis premium yang dirancang dengan material organik terbaik untuk menghadirkan kenyamanan mutlak dan estetika arsitektural dalam keseharian Anda.</p>
+                <div class="hero-cta-group">
+                    <a href="women.html" class="btn btn-primary">Shop Women</a>
+                    <a href="men.html" class="btn btn-outline">Shop Men</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=80" alt="Wédan Editorial Fashion">
+                <div class="hero-floating-card">
+                    <p style="font-size:0.75rem; text-transform:uppercase; letter-spacing:1px; color:var(--color-primary); font-weight:700;">Featured Look</p>
+                    <h4 style="font-size:0.95rem; font-weight:600; margin:2px 0;">Sage Linen Relaxed Shirt</h4>
+                    <span style="font-size:0.875rem; font-weight:700;">Rp 389.000</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop by Category -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header centered">
+                <div>
+                    <span class="section-subtitle">Eksplorasi Gaya</span>
+                    <h2 class="section-title">Shop by Category</h2>
+                </div>
+            </div>
+            <div class="category-grid">
+                <a href="women.html?cat=Tops" class="category-card">
+                    <img src="https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=800&q=80" alt="Women Tops">
+                    <div class="category-overlay">
+                        <h3>Women Tops</h3>
+                        <span>12 Produk</span>
+                    </div>
+                </a>
+                <a href="women.html?cat=Dresses" class="category-card">
+                    <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80" alt="Dresses & Skirts">
+                    <div class="category-overlay">
+                        <h3>Dresses & Skirts</h3>
+                        <span>8 Produk</span>
+                    </div>
+                </a>
+                <a href="men.html?cat=Shirts" class="category-card">
+                    <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80" alt="Men Shirts">
+                    <div class="category-overlay">
+                        <h3>Men Shirts</h3>
+                        <span>10 Produk</span>
+                    </div>
+                </a>
+                <a href="men.html?cat=Outerwear" class="category-card">
+                    <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80" alt="Men Outerwear">
+                    <div class="category-overlay">
+                        <h3>Outerwear & Jackets</h3>
+                        <span>9 Produk</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Arrivals Section -->
+    <section class="section bg-surface">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-subtitle">Koleksi Terbaru</span>
+                    <h2 class="section-title">New Arrivals</h2>
+                </div>
+                <a href="women.html?filter=new" class="btn btn-outline btn-sm">Lihat Semua</a>
+            </div>
+            <div class="product-grid" id="newArrivalsGrid"></div>
+        </div>
+    </section>
+
+    <!-- Best Sellers Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-subtitle">Pilihan Favorit</span>
+                    <h2 class="section-title">Best Sellers</h2>
+                </div>
+                <a href="women.html?filter=best" class="btn btn-outline btn-sm">Lihat Semua</a>
+            </div>
+            <div class="product-grid" id="bestSellersGrid"></div>
+        </div>
+    </section>
+
+    <!-- Why Choose Wédan -->
+    <section class="section bg-surface">
+        <div class="container">
+            <div class="section-header centered">
+                <div>
+                    <span class="section-subtitle">Komitmen Kami</span>
+                    <h2 class="section-title">Why Choose WÉDAN</h2>
+                </div>
+            </div>
+            <div class="features-grid">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <h4>100% Organic Materials</h4>
+                    <p>Menggunakan katun organik pilihan, linen Eropa, dan Tencel™ berkelanjutan yang ramah lingkungan.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                    </div>
+                    <h4>Pengiriman Cepat</h4>
+                    <p>Jaminan pengiriman aman ke seluruh wilayah Indonesia dengan pilihan kurir terpercaya.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                    </div>
+                    <h4>Garansi Penukaran 14 Hari</h4>
+                    <p>Ukuran kurang pas? Nikmati kemudahan penukaran ukuran tanpa ribet dalam 14 hari.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    </div>
+                    <h4>Layanan Pelanggan VIP</h4>
+                    <p>Tim support kami siap membantu pertanyaan gaya dan pesanan Anda setiap hari.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="section" style="background-color: var(--color-accent);">
+        <div class="container text-center" style="max-width: 680px;">
+            <span class="section-subtitle">Bergabung dengan Wédan Club</span>
+            <h2 class="section-title" style="margin-bottom: 12px;">Dapatkan Diskon 10% Pertamanya</h2>
+            <p class="text-muted" style="margin-bottom: 28px;">Daftarkan email Anda untuk menerima informasi koleksi eksklusif, penawaran khusus, dan undangan private sale.</p>
+            <form id="newsletterForm" style="display:flex; gap:12px; max-width:480px; margin:0 auto; flex-wrap:wrap;">
+                <input type="email" class="form-control" placeholder="Masukkan alamat email Anda..." required style="flex:1; min-width:260px;">
+                <button type="submit" class="btn btn-primary">Berlangganan</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div>
+                <a href="index.html" class="brand-logo" style="font-size:1.5rem;">WÉDAN<span class="dot"></span></a>
+                <p class="footer-desc">Platform fashion premium minimalis untuk gaya hidup modern yang mengutamakan kenyamanan dan kualitas berkelanjutan.</p>
+                <div style="display:flex; gap:12px;">
+                    <a href="#" class="icon-btn" aria-label="Instagram">IG</a>
+                    <a href="#" class="icon-btn" aria-label="TikTok">TT</a>
+                    <a href="#" class="icon-btn" aria-label="WhatsApp">WA</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="footer-heading">Koleksi Utama</h4>
+                <div class="footer-links">
+                    <a href="women.html">Women Tops & Shirts</a>
+                    <a href="women.html">Dresses & Trousers</a>
+                    <a href="men.html">Men Oversized Shirts</a>
+                    <a href="men.html">Outerwear & Jackets</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="footer-heading">Bantuan & Layanan</h4>
+                <div class="footer-links">
+                    <a href="account.html">Lacak Pesanan</a>
+                    <a href="#">Panduan Ukuran</a>
+                    <a href="#">Kebijakan Pengembalian</a>
+                    <a href="#">Hubungi Kami</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="footer-heading">Kantor & Showroom</h4>
+                <p class="footer-desc" style="margin-bottom:12px;">Jl. Senopati Raya No. 45, Kebayoran Baru, Jakarta Selatan 12190</p>
+                <p class="footer-desc">Email: halo@wedanfashion.com<br>WhatsApp: +62 812-3456-7890</p>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 WÉDAN Fashion Indonesia. Hak Cipta Dilindungi.</p>
+            <div style="display:flex; gap:20px;">
+                <a href="#">Kebijakan Privasi</a>
+                <a href="#">Syarat & Ketentuan</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top & Toast -->
+    <button class="back-to-top" id="backToTopBtn" aria-label="Kembali ke atas">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    </button>
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const newGrid = document.getElementById('newArrivalsGrid');
+            const bestGrid = document.getElementById('bestSellersGrid');
+
+            if (newGrid) {
+                const newItems = WEDAN_PRODUCTS.filter(p => p.isNewArrival).slice(0, 4);
+                newGrid.innerHTML = newItems.map(p => createProductCardHTML(p)).join('');
+            }
+
+            if (bestGrid) {
+                const bestItems = WEDAN_PRODUCTS.filter(p => p.isBestSeller).slice(0, 4);
+                bestGrid.innerHTML = bestItems.map(p => createProductCardHTML(p)).join('');
+            }
+        });
+    </script>
+</body>
+</html>
