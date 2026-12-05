@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout — WÉDAN Fashion</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- Promo Top Bar -->
+    <div class="promo-bar">
+        Nikmati Diskon 10% Pengguna Baru dengan Kode: <span>WEDAN10</span> • Gratis Ongkir Seluruh Indonesia Min. Belanja Rp 350.000
+    </div>
+
+    <!-- Sticky Navbar -->
+    <header class="navbar">
+        <div class="container nav-wrapper">
+            <a href="index.html" class="brand-logo">WÉDAN<span class="dot"></span></a>
+            <div style="display:flex; align-items:center; gap:12px;">
+                <a href="cart.html" class="btn btn-outline btn-sm">&larr; Kembali ke Keranjang</a>
+                <button class="icon-btn" id="themeToggleBtn" aria-label="Ganti Tema"></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Checkout Container -->
+    <main class="section">
+        <div class="container">
+            <div style="margin-bottom: 32px;">
+                <span class="section-subtitle">Langkah Terakhir</span>
+                <h1 class="section-title">Checkout & Pengiriman</h1>
+            </div>
+
+            <form id="checkoutForm" style="display: grid; grid-template-columns: 1fr 400px; gap: 36px; align-items: start;" class="cart-grid-layout">
+                <!-- Form Data Pengiriman & Pembayaran -->
+                <div style="display: flex; flex-direction: column; gap: 24px;">
+                    
+                    <!-- Alamat Pengiriman -->
+                    <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 24px;">
+                        <h3 style="font-size: 1.15rem; margin-bottom: 18px;">1. Informasi Penerima & Alamat</h3>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                            <div>
+                                <label class="form-label" for="recipientName">Nama Lengkap Penerima *</label>
+                                <input type="text" id="recipientName" class="form-control" placeholder="Nama lengkap" required>
+                            </div>
+                            <div>
+                                <label class="form-label" for="recipientPhone">Nomor WhatsApp / HP *</label>
+                                <input type="tel" id="recipientPhone" class="form-control" placeholder="0812xxxxxxxx" required>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 16px;">
+                            <label class="form-label" for="shippingAddress">Alamat Lengkap (Jalan, Nomor Rumah, RT/RW) *</label>
+                            <textarea id="shippingAddress" class="form-control" rows="3" placeholder="Contoh: Jl. Melati No. 12, Kebayoran Baru" required></textarea>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 16px;">
+                            <div>
+                                <label class="form-label" for="shippingCity">Kota / Kabupaten *</label>
+                                <input type="text" id="shippingCity" class="form-control" placeholder="Jakarta Selatan" required>
+                            </div>
+                            <div>
+                                <label class="form-label" for="shippingPostal">Kode Pos *</label>
+                                <input type="text" id="shippingPostal" class="form-control" placeholder="12190" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Metode Pengiriman -->
+                    <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 24px;">
+                        <h3 style="font-size: 1.15rem; margin-bottom: 18px;">2. Metode Pengiriman</h3>
+                        <div style="display: flex; flex-direction: column; gap: 12px;">
+                            <label style="display:flex; justify-content:space-between; align-items:center; padding:14px; border:1px solid var(--color-border); border-radius:var(--radius-sm); cursor:pointer;">
+                                <div style="display:flex; align-items:center; gap:12px;">
+                                    <input type="radio" name="shippingMethod" value="20000" data-label="Reguler (2 - 4 Hari Kerja)" checked>
+                                    <div>
+                                        <strong style="display:block; font-size:0.9375rem;">Reguler Standard</strong>
+                                        <span class="text-muted" style="font-size:0.8125rem;">Estimasi tiba 2 - 4 hari kerja</span>
+                                    </div>
+                                </div>
+                                <strong>Rp 20.000</strong>
+                            </label>
+                            <label style="display:flex; justify-content:space-between; align-items:center; padding:14px; border:1px solid var(--color-border); border-radius:var(--radius-sm); cursor:pointer;">
+                                <div style="display:flex; align-items:center; gap:12px;">
+                                    <input type="radio" name="shippingMethod" value="38000" data-label="Ekspres Next-Day (1 Hari Kerja)">
+                                    <div>
+                                        <strong style="display:block; font-size:0.9375rem;">Ekspres Next-Day</strong>
+                                        <span class="text-muted" style="font-size:0.8125rem;">Estimasi tiba besok (1 hari kerja)</span>
+                                    </div>
+                                </div>
+                                <strong>Rp 38.000</strong>
+                            </label>
+                            <label style="display:flex; justify-content:space-between; align-items:center; padding:14px; border:1px solid var(--color-border); border-radius:var(--radius-sm); cursor:pointer;">
+                                <div style="display:flex; align-items:center; gap:12px;">
+                                    <input type="radio" name="shippingMethod" value="12000" data-label="Hemat Kargo (4 - 6 Hari Kerja)">
+                                    <div>
+                                        <strong style="display:block; font-size:0.9375rem;">Hemat Kargo</strong>
+                                        <span class="text-muted" style="font-size:0.8125rem;">Estimasi tiba 4 - 6 hari kerja</span>
+                                    </div>
+                                </div>
+                                <strong>Rp 12.000</strong>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Metode Pembayaran -->
+                    <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 24px;">
+                        <h3 style="font-size: 1.15rem; margin-bottom: 18px;">3. Metode Pembayaran</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;">
+                            <label style="display:flex; align-items:center; gap:10px; padding:14px; border:1px solid var(--color-border); border-radius:var(--radius-sm); cursor:pointer;">
+                                <input type="radio" name="paymentMethod" value="Virtual Account BCA / Mandiri" checked>
+                                <span style="font-weight:600; font-size:0.9rem;">Virtual Account Bank</span>
+                            </label>
+                            <label style="display:flex; align-items:center; gap:10px; padding:14px; border:1px solid var(--color-border); border-radius:var(--radius-sm); cursor:pointer;">
+                                <input type="radio" name="paymentMethod" value="QRIS Instant Payment">
+                                <span style="font-weight:600; font-size:0.9rem;">QRIS / E-Wallet</span>
+                            </label>
+                            <label style="display:flex; align-items:center; gap:10px; padding:14px; border:1px solid var(--color-border); border-radius:var(--radius-sm); cursor:pointer;">
+                                <input type="radio" name="paymentMethod" value="Kartu Kredit / Debit">
+                                <span style="font-weight:600; font-size:0.9rem;">Kartu Kredit / Debit</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ringkasan Pesanan -->
+                <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 24px; position: sticky; top: calc(var(--navbar-height) + 20px);">
+                    <h3 style="font-size: 1.15rem; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--color-border);">Ringkasan Pesanan</h3>
+                    
+                    <div id="checkoutItemsList" style="max-height: 280px; overflow-y: auto; margin-bottom: 16px;"></div>
+
+                    <!-- Voucher Checkout -->
+                    <div style="margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--color-border);">
+                        <div style="display: flex; gap: 8px;">
+                            <input type="text" id="checkoutVoucherInput" class="form-control" placeholder="Kode Voucher (WEDAN10)" style="text-transform:uppercase; padding: 10px 12px;">
+                            <button type="button" id="checkoutApplyVoucher" class="btn btn-outline btn-sm">Pakai</button>
+                        </div>
+                        <p id="checkoutVoucherMsg" style="font-size: 0.75rem; margin-top: 6px;"></p>
+                    </div>
+
+                    <div id="checkoutTotalsSummary"></div>
+
+                    <button type="submit" class="btn btn-primary btn-block" style="margin-top: 24px;">Buat Pesanan Sekarang</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Modal Konfirmasi Pesanan Berhasil -->
+    <div class="modal-overlay" id="orderSuccessModal">
+        <div class="modal-box text-center" style="max-width: 480px;">
+            <div style="width: 64px; height: 64px; background: var(--color-accent); color: var(--color-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <span class="section-subtitle">Terima Kasih</span>
+            <h2 style="font-size: 1.6rem; margin-bottom: 10px;">Pesanan Berhasil Dibuat!</h2>
+            <p class="text-muted" style="font-size: 0.9375rem; margin-bottom: 24px;">Pesanan Anda sedang kami proses untuk pengiriman. Simpan detail nomor pesanan berikut:</p>
+            
+            <div style="background: var(--color-bg-light); padding: 16px; border-radius: var(--radius-md); text-align: left; margin-bottom: 24px; font-size: 0.9rem;">
+                <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                    <span class="text-muted">No. Pesanan:</span>
+                    <strong id="confirmedOrderId" style="color:var(--color-primary);">-</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                    <span class="text-muted">Metode Pembayaran:</span>
+                    <strong id="confirmedOrderPayment">-</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between;">
+                    <span class="text-muted">Total Pembayaran:</span>
+                    <strong id="confirmedOrderTotal">-</strong>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 12px; flex-direction: column;">
+                <a href="account.html" class="btn btn-primary btn-block">Lihat Riwayat Pesanan</a>
+                <a href="index.html" class="btn btn-outline btn-block">Lanjut Belanja</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/checkout.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+/* ==========================================================================
+   WÉDAN RESPONSIVE DESIGN BREAKPOINTS (LAPTOP, TABLET, SMARTPHONE)
+   ========================================================================== */
+
+@media (max-width: 1140px) {
+    .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+
+    .category-grid,
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nav-search {
+        max-width: 210px;
+    }
+}
+
+@media (max-width: 960px) {
+    .nav-links,
+    .nav-search {
+        display: none;
+    }
+
+    .mobile-menu-btn {
+        display: flex;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding: 32px 0 48px;
+        gap: 32px;
+    }
+
+    .hero-visual {
+        height: 440px;
+        order: -1;
+    }
+
+    .catalog-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-sidebar {
+        position: static;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+    }
+}
+
+@media (max-width: 640px) {
+    :root {
+        --navbar-height: 66px;
+    }
+
+    .container {
+        padding: 0 16px;
+    }
+
+    .section {
+        padding: 52px 0;
+    }
+
+    .brand-logo {
+        font-size: 1.35rem;
+        letter-spacing: 2px;
+    }
+
+    .nav-actions {
+        gap: 6px;
+    }
+
+    .icon-btn {
+        width: 36px;
+        height: 36px;
+    }
+
+    .hero-visual {
+        height: 340px;
+    }
+
+    .hero-floating-card {
+        display: none;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .product-info {
+        padding: 12px;
+    }
+
+    .product-hover-actions {
+        position: static;
+        opacity: 1;
+        transform: none;
+        padding: 0 12px 12px;
+        grid-template-columns: 1fr;
+    }
+
+    .category-grid,
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .modal-box {
+        padding: 20px;
+    }
+}

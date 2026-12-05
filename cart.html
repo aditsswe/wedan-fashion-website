@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keranjang Belanja — WÉDAN Fashion</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- Promo Top Bar -->
+    <div class="promo-bar">
+        Nikmati Diskon 10% Pengguna Baru dengan Kode: <span>WEDAN10</span> • Gratis Ongkir Seluruh Indonesia Min. Belanja Rp 350.000
+    </div>
+
+    <!-- Sticky Navbar -->
+    <header class="navbar">
+        <div class="container nav-wrapper">
+            <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+            <a href="index.html" class="brand-logo">WÉDAN<span class="dot"></span></a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="women.html" class="nav-link">Women</a>
+                <a href="men.html" class="nav-link">Men</a>
+                <a href="collections.html" class="nav-link">Collections</a>
+            </nav>
+            <div class="nav-search">
+                <input type="text" id="navSearchInput" placeholder="Cari produk...">
+                <button><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+                <div class="search-suggestions" id="searchSuggestionsBox"></div>
+            </div>
+            <div class="nav-actions">
+                <button class="icon-btn" id="themeToggleBtn"></button>
+                <a href="wishlist.html" class="icon-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <span class="badge-count" id="navWishlistCount" style="display:none;">0</span>
+                </a>
+                <a href="cart.html" class="icon-btn active">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <span class="badge-count" id="navCartCount" style="display:none;">0</span>
+                </a>
+                <a href="account.html" class="icon-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Cart Container -->
+    <main class="section">
+        <div class="container">
+            <div style="margin-bottom: 32px;">
+                <span class="section-subtitle">Belanjaan Anda</span>
+                <h1 class="section-title">Shopping Bag</h1>
+            </div>
+
+            <div id="cartContentArea">
+                <!-- Diisi dinamis oleh JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div>
+                <a href="index.html" class="brand-logo" style="font-size:1.5rem;">WÉDAN<span class="dot"></span></a>
+                <p class="footer-desc">Platform fashion premium minimalis untuk gaya hidup modern.</p>
+            </div>
+            <div>
+                <h4 class="footer-heading">Koleksi Utama</h4>
+                <div class="footer-links">
+                    <a href="women.html">Women Tops</a>
+                    <a href="men.html">Men Shirts</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="footer-heading">Bantuan</h4>
+                <div class="footer-links">
+                    <a href="account.html">Lacak Pesanan</a>
+                    <a href="#">Panduan Ukuran</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="footer-heading">Kontak</h4>
+                <p class="footer-desc">Email: halo@wedanfashion.com<br>WhatsApp: +62 812-3456-7890</p>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 WÉDAN Fashion. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTopBtn">&#9650;</button>
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cartArea = document.getElementById('cartContentArea');
+
+            function renderCartPage() {
+                const cart = getCart();
+                if (cart.length === 0) {
+                    cartArea.innerHTML = `
+                        <div class="empty-state">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--color-text-secondary); margin:0 auto;"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                            <h3>Keranjang Belanja Anda Kosong</h3>
+                            <p>Belum ada produk yang ditambahkan ke keranjang. Jelajahi koleksi terbaru kami sekarang.</p>
+                            <div style="display:flex; gap:12px; justify-content:center; margin-top:20px;">
+                                <a href="women.html" class="btn btn-primary">Belanja Wanita</a>
+                                <a href="men.html" class="btn btn-outline">Belanja Pria</a>
+                            </div>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const totals = calculateCartTotals(20000); // Asumsi ongkir standar Rp 20.000
+
+                cartArea.innerHTML = `
+                    <div style="display: grid; grid-template-columns: 1fr 380px; gap: 36px; align-items: start;" class="cart-grid-layout">
+                        <!-- List Produk -->
+                        <div style="display: flex; flex-direction: column; gap: 16px;">
+                            ${cart.map(item => {
+                                const product = getProductById(item.productId);
+                                const unitPrice = product.discountPrice || product.price;
+                                return `
+                                    <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 20px; display: flex; gap: 20px; align-items: center;">
+                                        <img src="${product.images[0]}" alt="${product.name}" style="width: 80px; height: 100px; border-radius: var(--radius-sm); object-fit: cover;">
+                                        <div style="flex: 1;">
+                                            <span class="section-subtitle" style="margin-bottom:2px;">${product.category}</span>
+                                            <h4 style="font-size: 1.05rem; font-weight: 600; margin-bottom: 4px;">
+                                                <a href="product.html?id=${product.id}">${product.name}</a>
+                                            </h4>
+                                            <p class="text-muted" style="font-size: 0.85rem; margin-bottom: 8px;">Ukuran: <strong>${item.size}</strong> • Warna: <strong>${item.color}</strong></p>
+                                            <div style="font-weight: 700; color: var(--color-primary);">${formatIDR(unitPrice)}</div>
+                                        </div>
+                                        <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 12px;">
+                                            <button onclick="removeItem('${item.uid}')" class="text-muted" style="font-size: 0.8125rem; color: var(--color-danger); cursor:pointer;">Hapus</button>
+                                            <div style="display: flex; align-items: center; border: 1px solid var(--color-border); border-radius: var(--radius-full); overflow: hidden;">
+                                                <button onclick="changeQty('${item.uid}', ${item.quantity - 1})" style="padding: 4px 12px; font-weight: 700;">-</button>
+                                                <span style="padding: 0 8px; font-size: 0.875rem; font-weight: 700;">${item.quantity}</span>
+                                                <button onclick="changeQty('${item.uid}', ${item.quantity + 1})" style="padding: 4px 12px; font-weight: 700;">+</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        <!-- Ringkasan Belanja -->
+                        <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 24px; position: sticky; top: calc(var(--navbar-height) + 20px);">
+                            <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--color-border);">Ringkasan Belanja</h3>
+                            
+                            <!-- Input Voucher -->
+                            <div style="margin-bottom: 20px;">
+                                <label class="form-label" style="font-size: 0.8125rem;">Punya Kode Voucher?</label>
+                                <div style="display: flex; gap: 8px;">
+                                    <input type="text" id="cartVoucherInput" class="form-control" placeholder="Cth: WEDAN10" style="text-transform:uppercase; padding: 10px 12px;" value="${totals.voucher ? totals.voucher.code : ''}">
+                                    <button type="button" id="cartApplyVoucherBtn" class="btn btn-outline btn-sm">Gunakan</button>
+                                </div>
+                                <p id="cartVoucherMsg" style="font-size: 0.75rem; margin-top: 6px; color: var(--color-primary);">${totals.voucher ? `Voucher aktif: ${totals.voucher.desc}` : ''}</p>
+                            </div>
+
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.9375rem;">
+                                <span class="text-muted">Subtotal (${totals.totalItems} produk)</span>
+                                <span>${formatIDR(totals.subtotal)}</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.9375rem;">
+                                <span class="text-muted">Estimasi Pengiriman</span>
+                                <span>Rp 20.000</span>
+                            </div>
+                            ${totals.discountAmount > 0 ? `
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.9375rem; color: var(--color-primary);">
+                                <span>Diskon Voucher</span>
+                                <span>-${formatIDR(totals.discountAmount)}</span>
+                            </div>` : ''}
+
+                            <div style="display: flex; justify-content: space-between; padding-top: 16px; margin-top: 16px; border-top: 1px solid var(--color-border); font-size: 1.15rem; font-weight: 700;">
+                                <span>Total</span>
+                                <span class="text-primary">${formatIDR(totals.grandTotal)}</span>
+                            </div>
+
+                            <a href="checkout.html" class="btn btn-primary btn-block" style="margin-top: 24px;">Lanjut ke Checkout</a>
+                        </div>
+                    </div>
+                `;
+
+                // Listener Voucher di Halaman Cart
+                const applyBtn = document.getElementById('cartApplyVoucherBtn');
+                if (applyBtn) {
+                    applyBtn.addEventListener('click', () => {
+                        const input = document.getElementById('cartVoucherInput');
+                        const msg = document.getElementById('cartVoucherMsg');
+                        const res = applyVoucherCode(input.value);
+                        msg.textContent = res.message;
+                        msg.style.color = res.success ? 'var(--color-primary)' : 'var(--color-danger)';
+                        renderCartPage();
+                    });
+                }
+            }
+
+            window.removeItem = function(uid) {
+                removeFromCart(uid);
+                renderCartPage();
+            };
+
+            window.changeQty = function(uid, newQty) {
+                updateCartItemQuantity(uid, newQty);
+                renderCartPage();
+            };
+
+            renderCartPage();
+        });
+    </script>
+</body>
+</html>
